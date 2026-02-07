@@ -1,0 +1,10 @@
+target/
+node_modules/
+dist/
+build/
+.env
+*.log
+*.class
+*.jar
+.idea/
+.vscode/
