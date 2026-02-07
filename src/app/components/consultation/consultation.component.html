@@ -1,0 +1,172 @@
+<!-- <div class="container mt-4">
+  <h2>Consultation</h2>
+
+  <div *ngIf="successMessage" class="alert alert-success">{{ successMessage }}</div>
+
+  <div class="row">
+    <div class="col-md-6">
+      <div class="card mb-4">
+        <div class="card-body">
+          <h5 class="card-title">Complete Consultation</h5>
+          <form [formGroup]="consultationForm" (ngSubmit)="completeConsultation()">
+            <div class="mb-3">
+              <label class="form-label">Today's Booked Appointments</label>
+              <select class="form-select" formControlName="appointmentId" required>
+                <option value="">Select Appointment</option>
+                <option *ngFor="let apt of todayAppointments" [value]="apt.id">
+                  {{ apt.patientName }} - {{ apt.doctorName }} ({{ apt.appointmentDateTime }})
+                </option>
+              </select>
+            </div>
+            <div class="mb-3">
+              <label class="form-label">Height</label>
+              <input
+                type="text"
+                class="form-control"
+                formControlName="height"
+                required
+              />
+            </div>
+            <div class="mb-3">
+              <label class="form-label">Weight</label>
+              <input
+                type="text"
+                class="form-control"
+                formControlName="weight"
+                required
+              />
+            </div>
+            <div class="mb-3">
+              <label class="form-label">Notes</label>
+              <textarea
+                class="form-control"
+                formControlName="notes"
+                rows="4"
+                required
+              ></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary">Complete Consultation</button>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-6">
+      <div class="card">
+        <div class="card-body">
+          <h5 class="card-title">Patient Consultation History</h5>
+          <div class="mb-3">
+            <label class="form-label">Select Patient</label>
+            <select
+              class="form-select"
+              [(ngModel)]="selectedPatientId"
+              (change)="onPatientSelect()"
+            >
+              <option value="">Select Patient</option>
+              <option *ngFor="let patient of patients" [value]="patient.id">
+                {{ patient.name }}
+              </option>
+            </select>
+          </div>
+
+          <table class="table table-striped">
+            <thead>
+              <tr>
+                <th>Date</th>
+                <th>Doctor</th>
+                <th>Height</th>
+                <th>Weight</th>
+                <th>Notes</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let consultation of consultationHistory">
+                <td>{{ consultation.date }}</td>
+                <td>{{ consultation.doctorName }}</td>
+                <td>{{ consultation.height }}</td>
+                <td>{{ consultation.weight }}</td>
+                <td>{{ consultation.notes }}</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div> -->
+
+
+<div class="container mt-4">
+
+  <h2>Doctor Consultation</h2>
+
+  <h4>Select Appointment</h4>
+  <table class="table table-bordered">
+    <tr>
+      <th>ID</th>
+      <th>Patient</th>
+      <th>Doctor</th>
+      <th>Date</th>
+      <th>Action</th>
+    </tr>
+
+    <tr *ngFor="let a of appointments">
+      <td>{{a.id}}</td>
+      <td>{{a.patientId}}</td>
+      <td>{{a.doctorName}}</td>
+      <td>{{a.appointmentTime}}</td>
+      <td>
+        <button class="btn btn-success" (click)="selectAppointment(a.id)">
+          Start
+        </button>
+      </td>
+    </tr>
+  </table>
+
+  <hr>
+
+  <h4>Write Prescription</h4>
+
+  <form [formGroup]="consultationForm" (ngSubmit)="saveConsultation()">
+
+    <div class="mb-3">
+      <label>Symptoms</label>
+      <textarea class="form-control" formControlName="symptoms"></textarea>
+    </div>
+
+    <div class="mb-3">
+      <label>Diagnosis</label>
+      <textarea class="form-control" formControlName="diagnosis"></textarea>
+    </div>
+
+    <div class="mb-3">
+      <label>Prescription</label>
+      <textarea class="form-control" formControlName="prescription"></textarea>
+    </div>
+
+    <button class="btn btn-primary">Save Consultation</button>
+  </form>
+
+  <hr>
+
+  <h4>Consultation History</h4>
+
+  <table class="table table-striped">
+    <tr>
+      <th>ID</th>
+      <th>Symptoms</th>
+      <th>Diagnosis</th>
+      <th>Prescription</th>
+      <th>Date</th>
+    </tr>
+
+    <tr *ngFor="let c of consultations">
+      <td>{{c.id}}</td>
+      <td>{{c.symptoms}}</td>
+      <td>{{c.diagnosis}}</td>
+      <td>{{c.prescription}}</td>
+      <td>{{c.createdAt}}</td>
+    </tr>
+  </table>
+
+</div>
